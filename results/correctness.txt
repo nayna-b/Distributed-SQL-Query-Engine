@@ -1,0 +1,32 @@
+# 2026-11-28T19:58:10.797278Z nyc-yellow-2024-01
+PASS top10_zones_by_revenue             rows=10    engine= 3866 ms  postgres=  426 ms  SCAN  [ordered match]
+PASS global_aggregates                  rows=1     engine=  707 ms  postgres=  124 ms  SCAN  [multiset match]
+PASS null_group_keys                    rows=11    engine=  341 ms  postgres=  127 ms  SCAN  [ordered match]
+PASS all_zones_every_partition          rows=260   engine=  339 ms  postgres=  157 ms  SCAN  [ordered match]
+PASS multi_key_group                    rows=120   engine=  378 ms  postgres=  202 ms  SCAN  [ordered match]
+PASS having_after_merge                 rows=71    engine=  391 ms  postgres=   83 ms  SCAN  [ordered match]
+PASS case_expression                    rows=24    engine=  338 ms  postgres=  143 ms  SCAN  [ordered match]
+PASS empty_filter_global                rows=1     engine=  196 ms  postgres=   68 ms  SCAN  [multiset match]
+PASS empty_filter_grouped               rows=0     engine=  291 ms  postgres=   67 ms  SCAN  [multiset match]
+PASS row_query_top_n                    rows=25    engine=  486 ms  postgres=   57 ms  SCAN  [ordered match]
+PASS borough_revenue_broadcast          rows=8     engine=  541 ms  postgres=  204 ms  BROADCAST  [ordered match]
+PASS borough_revenue_partitioned        rows=8     engine=  894 ms  postgres=  205 ms  PARTITIONED  [ordered match]
+PASS join_duplicate_keys_zone_level     rows=50    engine=  827 ms  postgres=  200 ms  PARTITIONED  [ordered match]
+13 passed, 0 failed
+
+# 2026-11-28T20:10:55.655471Z nyc-yellow-2024-01_2024-02_2024-03
+PASS top10_zones_by_revenue             rows=10    engine= 1663 ms  postgres=  574 ms  SCAN  [ordered match]
+PASS global_aggregates                  rows=1     engine=  697 ms  postgres=  369 ms  SCAN  [multiset match]
+PASS null_group_keys                    rows=11    engine=  475 ms  postgres=  390 ms  SCAN  [ordered match]
+PASS all_zones_every_partition          rows=262   engine=  568 ms  postgres=  461 ms  SCAN  [ordered match]
+PASS multi_key_group                    rows=120   engine=  655 ms  postgres=  668 ms  SCAN  [ordered match]
+PASS having_after_merge                 rows=105   engine=  409 ms  postgres=  270 ms  SCAN  [ordered match]
+PASS case_expression                    rows=24    engine=  612 ms  postgres=  480 ms  SCAN  [ordered match]
+PASS empty_filter_global                rows=1     engine=  296 ms  postgres=  230 ms  SCAN  [multiset match]
+PASS empty_filter_grouped               rows=0     engine=  364 ms  postgres=  228 ms  SCAN  [multiset match]
+PASS row_query_top_n                    rows=25    engine=  847 ms  postgres=  201 ms  SCAN  [ordered match]
+PASS borough_revenue_broadcast          rows=8     engine=  757 ms  postgres=  672 ms  BROADCAST  [ordered match]
+PASS borough_revenue_partitioned        rows=8     engine= 1392 ms  postgres=  684 ms  PARTITIONED  [ordered match]
+PASS join_duplicate_keys_zone_level     rows=50    engine= 1081 ms  postgres=  631 ms  PARTITIONED  [ordered match]
+13 passed, 0 failed
+

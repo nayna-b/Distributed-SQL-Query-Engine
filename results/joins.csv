@@ -1,0 +1,3 @@
+timestamp,dataset,lookup_rows,lookup_bytes,strategy,runs,median_total_ms,bytes_moved,peak_worker_heap_bytes,workers,hardware
+2026-11-28T20:12:09.734735Z,nyc-yellow-2024-01_2024-02_2024-03,265,8222,BROADCAST,5,651,6788,249764136,4,"Mac OS X aarch64, 8 cores, java 17.0.15"
+2026-11-28T20:12:18.005578Z,nyc-yellow-2024-01_2024-02_2024-03,265,8222,PARTITIONED,5,1270,267542061,249832464,4,"Mac OS X aarch64, 8 cores, java 17.0.15"

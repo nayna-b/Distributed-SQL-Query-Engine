@@ -1,0 +1,53 @@
+# Multi-process deployment on ONE host: coordinator + PostgreSQL + 4 worker containers sharing a data volume.
+#   python3 data/prepare_nyc_taxi.py --months 2024-01      (writes data/datasets/...)
+#   docker compose up --build
+#   open http://localhost:8080
+# Late-worker demo with a real process freeze:  docker compose pause worker-2 ; docker compose unpause worker-2
+x-worker: &worker
+  image: dsql-engine
+  depends_on: [coordinator]
+  restart: unless-stopped            # a crashed worker comes back, as in the crash test
+  volumes: ["./data:/data"]
+  environment: &worker-env
+    MODULE: worker
+    COORDINATOR_URL: http://coordinator:8080
+    MANIFEST: /data/datasets/${DATASET:-nyc-yellow-2024-01}/manifest.json
+    WORK_ROOT: /data/work
+    DEMO_PACING_MS: ${DEMO_PACING_MS:-0}
+    JAVA_OPTS: -Xmx1g
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: engine
+      POSTGRES_PASSWORD: engine
+      POSTGRES_DB: engine_meta
+    ports: ["5432:5432"]
+    volumes: ["./docker/init-db.sql:/docker-entrypoint-initdb.d/init.sql:ro"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U engine -d engine_meta"]
+      interval: 2s
+      retries: 30
+
+  coordinator:
+    build: { context: ., dockerfile: docker/Dockerfile }
+    image: dsql-engine
+    depends_on: { postgres: { condition: service_healthy } }
+    ports: ["8080:8080"]
+    volumes: ["./data:/data"]
+    environment:
+      MODULE: coordinator
+      DB_URL: jdbc:postgresql://postgres:5432/engine_meta
+      MANIFEST: /data/datasets/${DATASET:-nyc-yellow-2024-01}/manifest.json
+      WORK_ROOT: /data/work
+      JAVA_OPTS: -Xmx2g
+
+  worker-1: { <<: *worker, hostname: worker-1, environment: { <<: *worker-env, WORKER_ID: worker-1, WORKER_URL: "http://worker-1:8081" } }
+  worker-2: { <<: *worker, hostname: worker-2, environment: { <<: *worker-env, WORKER_ID: worker-2, WORKER_URL: "http://worker-2:8081" } }
+  worker-3: { <<: *worker, hostname: worker-3, environment: { <<: *worker-env, WORKER_ID: worker-3, WORKER_URL: "http://worker-3:8081" } }
+  worker-4: { <<: *worker, hostname: worker-4, environment: { <<: *worker-env, WORKER_ID: worker-4, WORKER_URL: "http://worker-4:8081" } }
+
+# Benchmark against the compose stack (reference DB = database "reference" in the same postgres):
+#   docker compose run --rm -e MODULE=bench coordinator load-reference --dataset /data/datasets/nyc-yellow-2024-01 \
+#       --pg jdbc:postgresql://postgres:5432/reference --pg-user engine --pg-password engine

@@ -1,0 +1,20 @@
+server:
+  port: ${PORT:8081}
+spring:
+  application.name: worker
+  main.banner-mode: off
+worker:
+  id: ${WORKER_ID:}
+  advertised-url: ${WORKER_URL:}
+  coordinator-url: ${COORDINATOR_URL:http://localhost:8080}
+  manifest: ${MANIFEST:data/datasets/nyc-yellow-2024-01/manifest.json}
+  work-root: ${WORK_ROOT:data/work}
+  heartbeat-ms: ${HEARTBEAT_MS:1500}
+  poll-ms: ${POLL_MS:50}
+  # Demo pacing: hold each task at least this long before scanning, so a human can click "pause".
+  # Not counted in task metrics. Keep 0 for benchmarks.
+  demo-pacing-ms: ${DEMO_PACING_MS:0}
+management.endpoints.web.exposure.include: health
+logging.level:
+  org.apache.hadoop: ERROR
+  org.apache.parquet: WARN

@@ -1,0 +1,13 @@
+target/
+data/raw/
+data/datasets/
+data/work/
+.local-pg/
+logs/
+dashboard/node_modules/
+dashboard/dist/
+coordinator/src/main/resources/static/
+.DS_Store
+*.log
+__pycache__/
+*.pyc

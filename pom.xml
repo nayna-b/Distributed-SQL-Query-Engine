@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.5</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.dsql</groupId>
+    <artifactId>distributed-sql-engine</artifactId>
+    <version>0.1.0</version>
+    <packaging>pom</packaging>
+    <name>Distributed SQL Query Engine</name>
+
+    <modules>
+        <module>engine-core</module>
+        <module>coordinator</module>
+        <module>worker</module>
+        <module>bench</module>
+    </modules>
+
+    <properties>
+        <java.version>17</java.version>
+        <calcite.version>1.37.0</calcite.version>
+        <parquet.version>1.14.3</parquet.version>
+        <hadoop.version>3.3.6</hadoop.version>
+        <embedded-postgres.version>2.0.7</embedded-postgres.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.dsql</groupId>
+                <artifactId>engine-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.calcite</groupId>
+                <artifactId>calcite-core</artifactId>
+                <version>${calcite.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.parquet</groupId>
+                <artifactId>parquet-hadoop</artifactId>
+                <version>${parquet.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.hadoop</groupId>
+                <artifactId>hadoop-common</artifactId>
+                <version>${hadoop.version}</version>
+                <exclusions>
+                    <exclusion><groupId>org.slf4j</groupId><artifactId>*</artifactId></exclusion>
+                    <exclusion><groupId>ch.qos.reload4j</groupId><artifactId>*</artifactId></exclusion>
+                    <exclusion><groupId>log4j</groupId><artifactId>*</artifactId></exclusion>
+                    <exclusion><groupId>org.eclipse.jetty</groupId><artifactId>*</artifactId></exclusion>
+                    <exclusion><groupId>com.sun.jersey</groupId><artifactId>*</artifactId></exclusion>
+                    <exclusion><groupId>javax.servlet</groupId><artifactId>*</artifactId></exclusion>
+                    <exclusion><groupId>javax.servlet.jsp</groupId><artifactId>*</artifactId></exclusion>
+                    <exclusion><groupId>org.apache.zookeeper</groupId><artifactId>*</artifactId></exclusion>
+                    <exclusion><groupId>org.apache.curator</groupId><artifactId>*</artifactId></exclusion>
+                    <exclusion><groupId>org.apache.kerby</groupId><artifactId>*</artifactId></exclusion>
+                    <exclusion><groupId>com.jcraft</groupId><artifactId>*</artifactId></exclusion>
+                    <exclusion><groupId>dnsjava</groupId><artifactId>*</artifactId></exclusion>
+                    <exclusion><groupId>org.apache.avro</groupId><artifactId>*</artifactId></exclusion>
+                    <exclusion><groupId>com.google.protobuf</groupId><artifactId>*</artifactId></exclusion>
+                    <exclusion><groupId>io.netty</groupId><artifactId>*</artifactId></exclusion>
+                </exclusions>
+            </dependency>
+            <dependency>
+                <groupId>org.apache.hadoop</groupId>
+                <artifactId>hadoop-mapreduce-client-core</artifactId>
+                <version>${hadoop.version}</version>
+                <exclusions>
+                    <exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion>
+                </exclusions>
+            </dependency>
+            <dependency>
+                <groupId>io.zonky.test</groupId>
+                <artifactId>embedded-postgres</artifactId>
+                <version>${embedded-postgres.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.zonky.test.postgres</groupId>
+                <artifactId>embedded-postgres-binaries-bom</artifactId>
+                <version>16.4.0</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+</project>

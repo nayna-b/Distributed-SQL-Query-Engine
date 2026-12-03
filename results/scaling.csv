@@ -1,0 +1,4 @@
+timestamp,label,workers,dataset,input_rows,input_bytes,runs,median_total_ms,median_execution_ms,min_ms,max_ms,hardware
+2026-11-28T20:11:23.291229Z,workers=1,1,nyc-yellow-2024-01_2024-02_2024-03,9554778,125890617,7,1431,1425,1391,1445,"Mac OS X aarch64, 8 cores, java 17.0.15"
+2026-11-28T20:11:44.157870Z,workers=2,2,nyc-yellow-2024-01_2024-02_2024-03,9554778,125890617,7,874,868,853,929,"Mac OS X aarch64, 8 cores, java 17.0.15"
+2026-11-28T20:12:04.469124Z,workers=4,4,nyc-yellow-2024-01_2024-02_2024-03,9554778,125890617,7,504,498,499,555,"Mac OS X aarch64, 8 cores, java 17.0.15"

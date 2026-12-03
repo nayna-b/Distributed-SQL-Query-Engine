@@ -1,0 +1,28 @@
+server:
+  port: ${PORT:8080}
+spring:
+  application.name: coordinator
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/engine_meta}
+    username: ${DB_USER:engine}
+    password: ${DB_PASSWORD:engine}
+    hikari.maximum-pool-size: 20
+  sql.init.mode: always
+  mvc.async.request-timeout: -1
+  jackson.default-property-inclusion: non_null
+  web.resources.static-locations: ${STATIC_DIR:classpath:/static/}
+engine:
+  manifest: ${MANIFEST:data/datasets/nyc-yellow-2024-01/manifest.json}
+  work-root: ${WORK_ROOT:data/work}
+  lease-ms: ${LEASE_MS:6000}
+  max-attempts: 5
+  broadcast-threshold-bytes: ${BROADCAST_THRESHOLD_BYTES:67108864}
+  shuffle-buckets: ${SHUFFLE_BUCKETS:8}
+  embedded-postgres:
+    enabled: ${EMBEDDED_PG:false}
+    port: ${EMBEDDED_PG_PORT:54329}
+    data-dir: ${EMBEDDED_PG_DIR:.local-pg}
+management.endpoints.web.exposure.include: health,info
+logging.level:
+  org.apache.hadoop: ERROR
+  org.apache.parquet: WARN
